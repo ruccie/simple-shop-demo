@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ร้านของฉัน</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; color: #20243a; }
+    header { background: #5546d9; color: white; padding: 24px; text-align: center; }
+    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    button { background: #5546d9; color: white; border: 0; padding: 10px; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header><h1>🛍️ ร้านของฉัน</h1><p>สินค้าน่ารัก ราคาเป็นกันเอง</p></header>
+  <main>
+    <h2>สินค้าทั้งหมด</h2>
+    <p id="cart">🛒 ตะกร้า 0 ชิ้น</p>
+    <div id="products" class="grid"></div>
+    <section class="card">
+      <h2>ลงขายสินค้าใหม่</h2>
+      <input id="name" placeholder="ชื่อสินค้า">
+      <input id="price" type="number" placeholder="ราคา (บาท)">
+      <button onclick="addProduct()">เพิ่มสินค้า</button>
+    </section>
+  </main>
+  <script>
+    let items = [
+      { name: "แก้วกาแฟ", price: 129, emoji: "☕" },
+      { name: "หูฟัง", price: 390, emoji: "🎧" },
+      { name: "กระเป๋าผ้า", price: 159, emoji: "👜" }
+    ];
+    let cart = 0;
+    function showProducts() {
+      const box = document.getElementById("products");
+      box.innerHTML = items.map(item =>
+        "<article class=\"card\"><div style=\"font-size:40px\">" + item.emoji + "</div><h3>" + item.name + "</h3><p>ราคา " + item.price + " บาท</p><button onclick=\"addToCart()\">ใส่ตะกร้า</button></article>"
+      ).join("");
+    }
+    function addToCart() {
+      cart++;
+      document.getElementById("cart").textContent = "🛒 ตะกร้า " + cart + " ชิ้น";
+    }
+    function addProduct() {
+      const name = document.getElementById("name").value;
+      const price = Number(document.getElementById("price").value);
+      if (name === "" || price <= 0) { alert("กรอกชื่อสินค้าและราคาก่อนนะ"); return; }
+      items.push({ name, price, emoji: "📦" });
+      showProducts();
+      document.getElementById("name").value = "";
+      document.getElementById("price").value = "";
+    }
+    showProducts();
+  </script>
+</body>
+</html>
